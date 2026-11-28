@@ -2,12 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>통합 회원 서비스 이용약관 동의</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 0; height: 100vh;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       background-color: #eef2f6;
       background-image: 
@@ -18,41 +18,31 @@
       background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
       font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden; user-select: none;
+      touch-action: manipulation;
     }
-
-    /* 모바일 접속 차단 화면 */
-    #mobileBlock {
-      display: none;
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background-color: #0f172a; color: white; z-index: 20000;
-      flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 24px;
-    }
-    #mobileBlock .block-icon { font-size: 56px; margin-bottom: 16px; }
-    #mobileBlock h2 { margin: 0 0 12px 0; font-size: 22px; }
-    #mobileBlock p { margin: 0; color: #94a3b8; font-size: 15px; line-height: 1.6; }
 
     /* 초기 보안 세션 확인 화면 */
     #startOverlay {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      position: fixed; inset: 0; width: 100%; height: 100%;
       background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px);
       z-index: 5000; display: flex; justify-content: center; align-items: center;
+      padding: 16px;
     }
 
     .start-box {
-      background: white; padding: 40px 48px; border-radius: 20px;
-      text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      max-width: 380px; width: 90%; border: 1px solid #e2e8f0;
+      background: white; padding: clamp(24px, 5vw, 40px) clamp(20px, 5vw, 48px);
+      border-radius: 20px; text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-width: 380px; width: 100%; border: 1px solid #e2e8f0;
     }
 
     .shield-icon {
-      width: 54px; height: 54px; background: #eff6ff; color: #2563eb;
+      width: 52px; height: 52px; background: #eff6ff; color: #2563eb;
       border-radius: 50%; display: flex; justify-content: center; align-items: center;
-      font-size: 26px; margin: 0 auto 16px auto;
+      font-size: 24px; margin: 0 auto 14px auto;
     }
 
-    .start-box h2 { margin: 0 0 10px 0; color: #0f172a; font-size: 20px; }
-    .start-box p { margin: 0 0 24px 0; color: #64748b; font-size: 14px; line-height: 1.5; }
+    .start-box h2 { margin: 0 0 10px 0; color: #0f172a; font-size: clamp(18px, 4.5vw, 20px); }
+    .start-box p { margin: 0 0 22px 0; color: #64748b; font-size: clamp(13px, 3.5vw, 14px); line-height: 1.5; word-break: keep-all; }
 
     #verifyBtn {
       display: block; width: 100%; padding: 14px 0;
@@ -61,52 +51,59 @@
       cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
+    /* 반응형 메인 약관 카드 */
     .container {
-      background: rgba(255, 255, 255, 0.96); padding: 36px 40px; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: clamp(24px, 5vw, 36px) clamp(20px, 5vw, 40px);
+      border-radius: 20px;
       box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
       max-width: 460px; width: 92%; z-index: 1;
     }
 
     .badge {
       display: inline-block; background: #eff6ff; color: #2563eb;
-      font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
+      font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
     }
 
-    h1 { margin: 0 0 8px 0; color: #0f172a; font-size: 22px; }
-    .subtitle { color: #64748b; font-size: 14px; margin: 0 0 22px 0; line-height: 1.5; }
+    h1 { margin: 0 0 8px 0; color: #0f172a; font-size: clamp(19px, 5vw, 22px); }
+    .subtitle { color: #64748b; font-size: clamp(13px, 3.5vw, 14px); margin: 0 0 18px 0; line-height: 1.5; word-break: keep-all; }
 
     .terms-box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-      padding: 14px 16px; height: 130px; overflow-y: auto;
-      text-align: left; font-size: 12.5px; color: #475569; line-height: 1.6; margin-bottom: 24px;
+      padding: 12px 14px; height: clamp(110px, 20vh, 140px); overflow-y: auto;
+      text-align: left; font-size: 12.5px; color: #475569; line-height: 1.6; margin-bottom: 20px;
     }
     .terms-box strong { color: #1e293b; display: block; margin-top: 8px; }
     .terms-box strong:first-child { margin-top: 0; }
 
+    /* 버튼 영역: 동의가 도망가도 거절 버튼 크기 고정 */
     .btn-group {
-      display: flex; gap: 12px; justify-content: center; height: 48px;
+      display: flex; gap: 12px; justify-content: center; align-items: center;
+      height: 48px; width: 100%;
+    }
+    .btn-slot {
+      flex: 1; height: 48px; display: flex; justify-content: center; align-items: center;
     }
     .btn-group button {
-      width: 184px; height: 48px; font-size: 15px; font-weight: bold;
-      border: none; border-radius: 10px; cursor: pointer;
+      width: 100%; height: 48px; padding: 0 12px; font-size: clamp(14px, 3.8vw, 15px); font-weight: bold;
+      border: none; border-radius: 10px; cursor: pointer; white-space: nowrap;
     }
 
     #agreeBtn {
       background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-      transition: left 0.15s ease-out, top 0.15s ease-out; z-index: 10;
+      transition: left 0.14s ease-out, top 0.14s ease-out; z-index: 10;
     }
 
     #disagreeBtn {
       background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;
     }
+    .footer-note { margin-top: 16px; font-size: 11px; color: #94a3b8; text-align: center; }
 
-    .footer-note { margin-top: 18px; font-size: 11.5px; color: #94a3b8; text-align: center; }
-
-    /* 귀신 점프 스케어 화면 */
+    /* 귀신 점프 스케어 오버레이 (모든 화면 비율 반응형) */
     #jumpscare {
-      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background-color: black; z-index: 15000; justify-content: center; align-items: center; overflow: hidden;
+      display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+      background-color: black; z-index: 9999; justify-content: center; align-items: center; overflow: hidden;
     }
     #jumpscare img {
       width: 100%; height: 100%; object-fit: contain;
@@ -114,52 +111,53 @@
     }
     @keyframes zoomIn { 0% { transform: scale(0.5); opacity: 0.3; } 100% { transform: scale(1.25); opacity: 1; } }
     @keyframes violentShake {
-      0% { transform: scale(1.25) translate(10px, 8px) rotate(1.5deg); }
-      25% { transform: scale(1.3) translate(-12px, -10px) rotate(-2deg); }
-      50% { transform: scale(1.22) translate(-8px, 12px) rotate(1.5deg); }
-      75% { transform: scale(1.3) translate(12px, -8px) rotate(-1.5deg); }
-      100% { transform: scale(1.25) translate(-10px, -12px) rotate(2deg); }
+      0% { transform: scale(1.25) translate(8px, 6px) rotate(1.5deg); }
+      25% { transform: scale(1.3) translate(-10px, -8px) rotate(-2deg); }
+      50% { transform: scale(1.22) translate(-6px, 10px) rotate(1.5deg); }
+      75% { transform: scale(1.3) translate(10px, -6px) rotate(-1.5deg); }
+      100% { transform: scale(1.25) translate(-8px, -10px) rotate(2deg); }
     }
 
-    /* Windows 11 최신 블랙스크린 오류 화면 */
+    /* Windows 11 스타일 블랙스크린 (모바일/태블릿/PC 비율 대응) */
     #fakeShutdown {
-      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      display: none; position: fixed; inset: 0; width: 100%; height: 100%;
       background-color: #000000; color: #ffffff; z-index: 10000;
-      font-family: 'Malgun Gothic', 'Segoe UI', sans-serif;
-      cursor: none;
+      font-family: 'Malgun Gothic', 'Segoe UI', sans-serif; cursor: none;
+      flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      padding: 24px;
     }
-    .win11-center {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center; width: 90%;
+    #fakeShutdown .bsod-msg {
+      font-size: clamp(16px, 4.2vw, 24px);
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: -0.3px;
+      margin-bottom: clamp(16px, 3vw, 26px);
+      word-break: keep-all;
     }
-    .win11-title {
-      font-size: 28px; font-weight: 400; letter-spacing: -0.5px; margin-bottom: 26px;
+    #fakeShutdown .bsod-progress {
+      font-size: clamp(16px, 4.2vw, 24px);
+      font-weight: 400;
     }
-    .win11-progress {
-      font-size: 26px; font-weight: 400;
-    }
-    .win11-stopcode {
-      position: absolute; bottom: 48px; left: 50%;
-      transform: translateX(-50%);
-      font-size: 14px; color: #e2e8f0; white-space: nowrap;
+    #fakeShutdown .bsod-code {
+      position: fixed;
+      bottom: clamp(20px, 5vh, 38px);
+      left: 0;
+      width: 100%;
+      padding: 0 16px;
+      text-align: center;
+      font-size: clamp(11px, 2.8vw, 13.5px);
+      color: #e2e8f0;
+      letter-spacing: 0.2px;
     }
 
-    /* 100% 도달 후 전원 꺼짐(완전 암전) */
+    /* 완전 전원 차단 암전 */
     #blackout {
-      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      display: none; position: fixed; inset: 0; width: 100%; height: 100%;
       background-color: #000000; z-index: 10001; cursor: none;
     }
   </style>
 </head>
 <body>
-
-  <!-- 모바일 접속 차단 안내 -->
-  <div id="mobileBlock">
-    <div class="block-icon">🖥️</div>
-    <h2>PC 및 전자칠판 전용 페이지입니다</h2>
-    <p>모바일 기기에서는 보안 정책상 접속이 제한됩니다.<br>데스크탑, 노트북 또는 전자칠판에서 접속해 주세요.</p>
-  </div>
 
   <!-- 초기 보안 세션 확인 창 -->
   <div id="startOverlay">
@@ -171,6 +169,7 @@
     </div>
   </div>
 
+  <!-- 메인 약관 동의 카드 -->
   <div class="container">
     <span class="badge">필수 안내</span>
     <h1>서비스 이용약관 동의</h1>
@@ -186,69 +185,74 @@
     </div>
 
     <div class="btn-group">
-      <button id="agreeBtn" type="button">동의합니다</button>
-      <button id="disagreeBtn" type="button" onclick="triggerShutdown()">거절</button>
+      <div class="btn-slot">
+        <button id="agreeBtn" type="button">동의합니다</button>
+      </div>
+      <div class="btn-slot">
+        <button id="disagreeBtn" type="button" onclick="triggerShutdown()">거절</button>
+      </div>
     </div>
 
     <div class="footer-note">본 인증 페이지는 SSL 보안 프로토콜로 보호되고 있습니다.</div>
   </div>
 
-  <!-- 귀신 점프 스케어 화면 (scare.JPG 우선 로드) -->
+  <!-- 귀신 점프 스케어 화면 -->
   <div id="jumpscare" onclick="forcePlay()">
     <img id="scareImg" src="scare.JPG" onerror="tryNextImgExt(this)" alt="귀신 이미지">
   </div>
 
-  <!-- Windows 11 블랙스크린 오류 화면 -->
+  <!-- Windows 11 블랙스크린 -->
   <div id="fakeShutdown">
-    <div class="win11-center">
-      <div class="win11-title">장치에 문제가 발생하여 다시 시작해야 합니다.</div>
-      <div class="win11-progress" id="bsodPercent">0% 완료</div>
-    </div>
-    <div class="win11-stopcode">중지 코드: CRITICAL_PROCESS_DIED (0xEF)</div>
+    <div class="bsod-msg">장치에 문제가 발생하여 다시 시작해야 합니다.</div>
+    <div class="bsod-progress" id="bsodPercent">0% 완료</div>
+    <div class="bsod-code">중지 코드: CRITICAL_PROCESS_DIED (0xEF)</div>
   </div>
 
-  <!-- 완전 암전(전원 꺼짐 연출) -->
+  <!-- 완전 암전 -->
   <div id="blackout"></div>
+
+  <!-- 무한반복 노래 오디오 -->
   <audio id="scareAudio" src="rnuaway.mp3" onerror="tryNextAudioExt(this)" loop preload="auto"></audio>
 
   <script>
-    // 모바일 기기 차단 (전자칠판, 노트북, 데스크탑 허용)
-    function checkDevice() {
-      const ua = navigator.userAgent || navigator.vendor || window.opera;
-      const isMobileUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-      const isSmallScreen = window.innerWidth <= 768 && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-      if (isMobileUA || isSmallScreen) {
-        document.getElementById('mobileBlock').style.display = 'flex';
-      }
-    }
-    checkDevice();
-
     let isSessionVerified = false;
     let failCount = 0;
     let lastMoveTime = 0;
+    let shutdownTimers = [];
 
     function startSession() {
       document.getElementById('startOverlay').style.display = 'none';
       isSessionVerified = true;
+
+      // 미리 전체화면 진입 시도 (나중에 거절 누를 때 상단 배너가 뜨지 않도록 방지)
+      const docEl = document.documentElement;
+      if (docEl.requestFullscreen) {
+        docEl.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      } else if (docEl.webkitRequestFullscreen) {
+        docEl.webkitRequestFullscreen();
+      }
+
       const audio = document.getElementById('scareAudio');
       try {
         audio.muted = true;
-        audio.play().then(() => {
-          audio.pause();
-          audio.currentTime = 0;
-          audio.muted = false;
-        }).catch(() => { audio.muted = false; });
+        const p = audio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.muted = false;
+          }).catch(() => { audio.muted = false; });
+        }
       } catch (e) {}
     }
 
-    // scare.JPG 최우선 후 대소문자/확장자 백업 탐색
-    const imgExts = ['scare.jpg', 'scare.png', 'scare.PNG', 'scare.webp', 'scare.jpeg', 'scare.JPEG'];
+    const imgExts = ['scare.jpg', 'scare.png', 'scare.PNG', 'scare.webp', 'scare.gif', 'scare.jpeg'];
     let imgExtIndex = 0;
     function tryNextImgExt(img) {
       if (imgExtIndex < imgExts.length) img.src = imgExts[imgExtIndex++];
     }
 
-    const audioExts = ['rnuaway.mp3.mp3', 'rnuaway.MP3', 'rnuaway.wav', 'rnuaway.m4a', 'bgm.mp3'];
+    const audioExts = ['rnuaway.MP3', 'rnuaway.mp3.mp3', 'rnuaway.wav', 'rnuaway.m4a', 'bgm.mp3'];
     let audioExtIndex = 0;
     function tryNextAudioExt(audio) {
       if (audioExtIndex < audioExts.length) {
@@ -265,25 +269,28 @@
       lastMoveTime = now;
 
       if (failCount >= 10) {
-        showJumpscare();
+        document.getElementById('jumpscare').style.display = 'flex';
+        forcePlay();
         return;
       }
 
-      const maxX = window.innerWidth - agreeBtn.offsetWidth - 20;
-      const maxY = window.innerHeight - agreeBtn.offsetHeight - 20;
+      // 모바일/태블릿/PC 어떤 화면 비율에서도 밖으로 나가지 않게 안전 여백 계산
+      const btnW = Math.min(140, window.innerWidth * 0.36);
+      const btnH = 48;
+      const margin = 16;
+      const maxX = Math.max(margin, window.innerWidth - btnW - margin);
+      const maxY = Math.max(margin, window.innerHeight - btnH - margin);
+
       agreeBtn.style.position = 'fixed';
-      agreeBtn.style.left = Math.max(20, Math.floor(Math.random() * maxX)) + 'px';
-      agreeBtn.style.top = Math.max(20, Math.floor(Math.random() * maxY)) + 'px';
+      agreeBtn.style.width = btnW + 'px';
+      agreeBtn.style.height = btnH + 'px';
+      agreeBtn.style.left = Math.max(margin, Math.floor(Math.random() * maxX)) + 'px';
+      agreeBtn.style.top = Math.max(margin, Math.floor(Math.random() * maxY)) + 'px';
     }
 
     agreeBtn.addEventListener('mouseover', dodgeButton);
-    agreeBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeButton(); });
+    agreeBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeButton(); }, { passive: false });
     agreeBtn.addEventListener('click', () => alert('축하합니다! 동의에 성공하셨습니다.'));
-
-    function showJumpscare() {
-      document.getElementById('jumpscare').style.display = 'flex';
-      forcePlay();
-    }
 
     function forcePlay() {
       const audio = document.getElementById('scareAudio');
@@ -292,13 +299,40 @@
       audio.play().catch(() => {});
     }
 
+    function resetAll() {
+      shutdownTimers.forEach(t => clearTimeout(t));
+      shutdownTimers = [];
+
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      }
+
+      document.getElementById('fakeShutdown').style.display = 'none';
+      document.getElementById('blackout').style.display = 'none';
+      document.getElementById('jumpscare').style.display = 'none';
+      document.getElementById('bsodPercent').innerText = '0% 완료';
+
+      const audio = document.getElementById('scareAudio');
+      audio.pause();
+      audio.currentTime = 0;
+
+      agreeBtn.style.position = 'static';
+      agreeBtn.style.width = '100%';
+      agreeBtn.style.left = '';
+      agreeBtn.style.top = '';
+      failCount = 0;
+      lastMoveTime = 0;
+
+      isSessionVerified = false;
+      document.getElementById('startOverlay').style.display = 'flex';
+    }
+
     function triggerShutdown() {
-      // 전체화면 전환 (상단 UI 최대 숨김)
       const docEl = document.documentElement;
-      if (docEl.requestFullscreen) {
+      if (!document.fullscreenElement && docEl.requestFullscreen) {
         docEl.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-      } else if (docEl.webkitRequestFullscreen) {
-        docEl.webkitRequestFullscreen();
       }
 
       const fakeShutdown = document.getElementById('fakeShutdown');
@@ -306,55 +340,42 @@
       const blackout = document.getElementById('blackout');
       const jumpscare = document.getElementById('jumpscare');
 
-      fakeShutdown.style.display = 'block';
-      let percent = 0;
+      fakeShutdown.style.display = 'flex';
       bsodPercent.innerText = '0% 완료';
 
-      // 약 8초 동안 0% -> 100% 천천히 상승
-      const interval = setInterval(() => {
-        percent += Math.floor(Math.random() * 8) + 5;
-        if (percent >= 100) {
-          percent = 100;
-          bsodPercent.innerText = '100% 완료';
-          clearInterval(interval);
-          // 100% 도달 후 약 0.6초 뒤 모니터 전원 꺼짐(암전)
-          setTimeout(() => {
-            blackout.style.display = 'block';
-          }, 600);
-        } else {
-          bsodPercent.innerText = percent + '% 완료';
-        }
-      }, 500);
+      // 약 8.5초 동안 0%에서 100%까지 천천히 상승
+      const steps = [
+        { delay: 900, val: 11 },
+        { delay: 1900, val: 24 },
+        { delay: 3000, val: 39 },
+        { delay: 4200, val: 56 },
+        { delay: 5500, val: 72 },
+        { delay: 6800, val: 88 },
+        { delay: 8000, val: 100 }
+      ];
 
-      // 꺼진 후 켜지기 직전(13.5초 시점)에 갑자기 scare.JPG 귀신 사진 뿅 등장 + 노래 재생
-      setTimeout(() => {
-        showJumpscare();
-      }, 13500);
+      steps.forEach(step => {
+        const t = setTimeout(() => {
+          bsodPercent.innerText = step.val + '% 완료';
+        }, step.delay);
+        shutdownTimers.push(t);
+      });
 
-      // 15초 후 전체화면 해제 및 처음부터 다시 시작
-      setTimeout(() => {
-        clearInterval(interval);
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        } else if (document.webkitFullscreenElement) {
-          document.webkitExitFullscreen();
-        }
-        fakeShutdown.style.display = 'none';
-        blackout.style.display = 'none';
-        jumpscare.style.display = 'none';
+      // 8.7초: 100% 완료 직후 화면 완전히 꺼짐(암전)
+      shutdownTimers.push(setTimeout(() => {
+        blackout.style.display = 'block';
+      }, 8700));
 
-        const audio = document.getElementById('scareAudio');
-        audio.pause();
-        audio.currentTime = 0;
+      // 13.5초: 다시 켜지기 직전 갑자기 귀신 사진(scare.JPG) 뿅 등장 + 노래
+      shutdownTimers.push(setTimeout(() => {
+        jumpscare.style.display = 'flex';
+        forcePlay();
+      }, 13500));
 
-        // 동의 버튼 위치 및 상태 초기화 후 처음 보안 세션 창으로 복귀
-        agreeBtn.style.position = 'static';
-        agreeBtn.style.left = 'auto';
-        agreeBtn.style.top = 'auto';
-        failCount = 0;
-        isSessionVerified = false;
-        document.getElementById('startOverlay').style.display = 'flex';
-      }, 15000);
+      // 15초: 전체화면 취소되고 맨 처음 보안 세션 화면으로 복귀
+      shutdownTimers.push(setTimeout(() => {
+        resetAll();
+      }, 15000));
     }
   </script>
 </body>
