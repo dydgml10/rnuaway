@@ -7,8 +7,7 @@
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0;
-      width: 100%; height: 100%; min-height: 100dvh;
+      margin: 0; padding: 0; width: 100%; height: 100dvh;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       background-color: #eef2f6;
       background-image: 
@@ -22,15 +21,16 @@
     }
 
     #startOverlay {
-      position: fixed; inset: 0;
-      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      z-index: 5000; display: flex; justify-content: center; align-items: center; padding: 16px;
+      position: fixed; inset: 0; width: 100%; height: 100dvh;
+      background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px);
+      z-index: 5000; display: flex; justify-content: center; align-items: center;
+      padding: 20px;
     }
 
     .start-box {
-      background: white; padding: clamp(28px, 6vw, 40px) clamp(22px, 6vw, 44px); border-radius: 20px;
+      background: white; padding: clamp(28px, 6vw, 40px) clamp(24px, 6vw, 48px); border-radius: 20px;
       text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      max-width: 390px; width: 100%; border: 1px solid #e2e8f0;
+      max-width: 380px; width: 100%; border: 1px solid #e2e8f0;
     }
 
     .shield-icon {
@@ -40,7 +40,7 @@
     }
 
     .start-box h2 { margin: 0 0 10px 0; color: #0f172a; font-size: clamp(18px, 4.5vw, 20px); }
-    .start-box p { margin: 0 0 24px 0; color: #64748b; font-size: clamp(13px, 3.6vw, 14px); line-height: 1.55; word-break: keep-all; }
+    .start-box p { margin: 0 0 24px 0; color: #64748b; font-size: clamp(13px, 3.5vw, 14px); line-height: 1.5; }
 
     #verifyBtn {
       display: block; width: 100%; padding: 14px 0;
@@ -50,18 +50,18 @@
     }
 
     .container {
-      background: rgba(255, 255, 255, 0.96); padding: clamp(26px, 5vw, 36px) clamp(20px, 5vw, 38px); border-radius: 20px;
+      background: rgba(255, 255, 255, 0.96); padding: clamp(24px, 5vw, 36px) clamp(20px, 5vw, 40px); border-radius: 20px;
       box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
       max-width: 460px; width: 92%; z-index: 1;
     }
 
     .badge {
       display: inline-block; background: #eff6ff; color: #2563eb;
-      font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
+      font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
     }
 
     h1 { margin: 0 0 8px 0; color: #0f172a; font-size: clamp(19px, 5vw, 22px); }
-    .subtitle { color: #64748b; font-size: clamp(13px, 3.6vw, 14px); margin: 0 0 18px 0; line-height: 1.5; word-break: keep-all; }
+    .subtitle { color: #64748b; font-size: clamp(13px, 3.5vw, 14px); margin: 0 0 20px 0; line-height: 1.5; }
 
     .terms-box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
@@ -71,63 +71,61 @@
     .terms-box strong { color: #1e293b; display: block; margin-top: 8px; }
     .terms-box strong:first-child { margin-top: 0; }
 
-    .btn-group {
-      display: flex; gap: 12px; justify-content: center; align-items: center; height: 48px; width: 100%;
-    }
-    .btn-slot {
-      flex: 1; height: 48px; display: flex; justify-content: center; align-items: center;
-    }
-    .btn-slot button {
-      width: 100%; height: 48px; padding: 0 12px; font-size: 15px; font-weight: bold;
-      border: none; border-radius: 10px; cursor: pointer;
+    .btn-group { display: flex; gap: 12px; justify-content: center; height: 48px; width: 100%; }
+    .btn-group button {
+      width: calc(50% - 6px); flex: none; padding: 12px 10px; font-size: clamp(14px, 3.8vw, 15px); font-weight: bold;
+      border: none; border-radius: 10px; cursor: pointer; white-space: nowrap;
     }
 
     #agreeBtn {
       background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-      transition: left 0.14s ease-out, top 0.14s ease-out; z-index: 10;
+      transition: left 0.15s ease-out, top 0.15s ease-out; z-index: 10;
     }
 
     #disagreeBtn { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
-    .footer-note { margin-top: 18px; font-size: 11.5px; color: #94a3b8; text-align: center; }
+    .footer-note { margin-top: 18px; font-size: 11px; color: #94a3b8; text-align: center; }
 
-    /* 모바일에서도 사진이 확실히 보이도록 block + 중앙 정렬 및 z-index 최상위 보장 */
     #jumpscare {
-      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      width: 100%; height: 100%; background-color: #000000; z-index: 20000;
-      overflow: hidden;
+      display: none; position: fixed; inset: 0; width: 100%; height: 100dvh;
+      background-color: #000000; z-index: 20000; overflow: hidden;
     }
     #jumpscare img {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      object-fit: contain; display: block;
+      position: absolute; inset: 0; margin: auto;
+      width: 100%; height: 100%; object-fit: contain;
       animation: zoomIn 0.2s cubic-bezier(0.1, 0.9, 0.2, 1) forwards, violentShake 0.08s 0.2s infinite;
     }
-    @keyframes zoomIn { 0% { transform: scale(0.6); opacity: 0.4; } 100% { transform: scale(1.15); opacity: 1; } }
+    @keyframes zoomIn { 0% { transform: scale(0.5); opacity: 0.3; } 100% { transform: scale(1.2); opacity: 1; } }
     @keyframes violentShake {
-      0% { transform: scale(1.15) translate(8px, 6px) rotate(1.5deg); }
-      25% { transform: scale(1.2) translate(-10px, -8px) rotate(-2deg); }
-      50% { transform: scale(1.12) translate(-6px, 10px) rotate(1.5deg); }
-      75% { transform: scale(1.2) translate(10px, -6px) rotate(-1.5deg); }
-      100% { transform: scale(1.15) translate(-8px, -10px) rotate(2deg); }
+      0% { transform: scale(1.2) translate(8px, 6px) rotate(1.5deg); }
+      25% { transform: scale(1.25) translate(-10px, -8px) rotate(-2deg); }
+      50% { transform: scale(1.18) translate(-6px, 10px) rotate(1.5deg); }
+      75% { transform: scale(1.25) translate(10px, -6px) rotate(-1.5deg); }
+      100% { transform: scale(1.2) translate(-8px, -10px) rotate(2deg); }
     }
 
-    #win11Crash {
-      display: none; position: fixed; inset: 0;
+    #fakeShutdown {
+      display: none; position: fixed; inset: 0; width: 100%; height: 100dvh;
       background-color: #000000; color: #ffffff; z-index: 10000;
-      font-family: 'Malgun Gothic', 'Segoe UI', sans-serif;
-      flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 24px; cursor: none;
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; cursor: none;
     }
-    .crash-center { max-width: 92%; }
-    .crash-msg { font-size: clamp(18px, 4.5vw, 28px); font-weight: 400; letter-spacing: -0.5px; margin-bottom: 18px; word-break: keep-all; }
-    .crash-percent { font-size: clamp(18px, 4.5vw, 28px); font-weight: 400; }
-    .crash-stopcode {
-      position: fixed; bottom: max(24px, 4vh); left: 0; right: 0;
-      font-size: clamp(11px, 3vw, 13.5px); color: #e5e5e5; text-align: center; padding: 0 12px;
+    .win11-center {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; width: 90%;
+    }
+    .win11-title {
+      font-size: clamp(18px, 4.2vw, 28px); font-weight: 400; letter-spacing: -0.5px; margin-bottom: 18px; line-height: 1.4;
+    }
+    .win11-progress {
+      font-size: clamp(17px, 4vw, 26px); font-weight: 400;
+    }
+    .win11-bottom {
+      position: absolute; bottom: clamp(24px, 5dvh, 45px); left: 0; width: 100%;
+      text-align: center; font-size: clamp(11px, 2.8vw, 13px); color: #cccccc; padding: 0 16px;
     }
 
     #blackout {
-      display: none; position: fixed; inset: 0;
+      display: none; position: fixed; inset: 0; width: 100%; height: 100dvh;
       background-color: #000000; z-index: 10001; cursor: none;
     }
   </style>
@@ -158,96 +156,50 @@
     </div>
 
     <div class="btn-group">
-      <div class="btn-slot">
-        <button id="agreeBtn" type="button">동의합니다</button>
-      </div>
-      <div class="btn-slot">
-        <button id="disagreeBtn" type="button" onclick="triggerShutdown()">거절</button>
-      </div>
+      <button id="agreeBtn" type="button">동의합니다</button>
+      <button id="disagreeBtn" type="button" onclick="triggerShutdown()">거절</button>
     </div>
 
     <div class="footer-note">본 인증 페이지는 SSL 보안 프로토콜로 보호되고 있습니다.</div>
   </div>
 
   <div id="jumpscare" onclick="forcePlay()">
-    <img id="scareImg" alt="">
+    <img id="scareImg" alt="귀신 이미지">
   </div>
 
-  <div id="win11Crash">
-    <div class="crash-center">
-      <div class="crash-msg">장치에 문제가 발생하여 다시 시작해야 합니다.</div>
-      <div class="crash-percent" id="bsodPercent">0% 완료</div>
+  <div id="fakeShutdown">
+    <div class="win11-center">
+      <div class="win11-title">장치에 문제가 발생하여 다시 시작해야 합니다.</div>
+      <div class="win11-progress" id="bsodPercent">0% 완료</div>
     </div>
-    <div class="crash-stopcode">중지 코드: CRITICAL_PROCESS_DIED (0xEF)</div>
+    <div class="win11-bottom">중지 코드: CRITICAL_PROCESS_DIED (0xEF)</div>
   </div>
 
   <div id="blackout"></div>
-  <audio id="scareAudio" src="rnuaway.mp3" onerror="tryNextAudioExt(this)" loop preload="auto" playsinline></audio>
+  <audio id="scareAudio" src="rnuaway.mp3" onerror="tryNextAudioExt(this)" loop preload="auto"></audio>
 
   <script>
     let isSessionVerified = false;
     let failCount = 0;
     let lastMoveTime = 0;
-    let crashTimer = null;
-    let blackoutTimer = null;
-    let popScareTimer = null;
+    let progressTimer = null;
+    let scareTimer = null;
     let resetTimer = null;
+    let isScareTriggered = false;
 
-    // 1. 페이지 열리자마자 모바일/PC 구분 없이 이미지를 미리 메모리로 완벽히 로딩해둠
-    const imgCandidates = [
-      'scare.JPG', 'scare.jpg', 'scare.png', 'scare.PNG',
-      'scare.jpeg', 'scare.JPEG', 'scare.webp', 'scare.gif'
-    ];
-    const scareImgEl = document.getElementById('scareImg');
-    let loadedImgSrc = 'scare.JPG';
-
+    const imgCandidates = ['scare.JPG', 'scare.jpg', 'scare.png', 'scare.webp', 'scare.jpeg', 'scare.gif'];
     function preloadScareImage(index) {
       if (index >= imgCandidates.length) return;
-      const tester = new Image();
-      tester.onload = function() {
-        loadedImgSrc = imgCandidates[index];
-        scareImgEl.src = loadedImgSrc;
+      const testImg = new Image();
+      testImg.onload = function() {
+        document.getElementById('scareImg').src = imgCandidates[index];
       };
-      tester.onerror = function() {
+      testImg.onerror = function() {
         preloadScareImage(index + 1);
       };
-      tester.src = imgCandidates[index];
+      testImg.src = imgCandidates[index];
     }
     preloadScareImage(0);
-
-    function enterFull() {
-      const el = document.documentElement;
-      try {
-        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-          if (el.requestFullscreen) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        }
-      } catch (e) {}
-    }
-
-    function exitFull() {
-      try {
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        }
-      } catch (e) {}
-    }
-
-    function startSession() {
-      document.getElementById('startOverlay').style.display = 'none';
-      isSessionVerified = true;
-      enterFull();
-      const audio = document.getElementById('scareAudio');
-      try {
-        audio.muted = true;
-        audio.play().then(() => {
-          audio.pause();
-          audio.currentTime = 0;
-          audio.muted = false;
-        }).catch(() => { audio.muted = false; });
-      } catch (e) {}
-    }
 
     const audioExts = ['rnuaway.mp3.mp3', 'rnuaway.MP3', 'rnuaway.wav', 'rnuaway.m4a', 'bgm.mp3'];
     let audioExtIndex = 0;
@@ -258,6 +210,33 @@
       }
     }
 
+    // 일부 브라우저에서 loop 속성이 씹히는 경우를 대비한 강제 무한반복 이벤트
+    const scareAudio = document.getElementById('scareAudio');
+    scareAudio.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.play().catch(() => {});
+    });
+
+    function startSession() {
+      document.getElementById('startOverlay').style.display = 'none';
+      isSessionVerified = true;
+
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      } else if (document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen();
+      }
+
+      try {
+        scareAudio.muted = true;
+        scareAudio.play().then(() => {
+          scareAudio.pause();
+          scareAudio.currentTime = 0;
+          scareAudio.muted = false;
+        }).catch(() => { scareAudio.muted = false; });
+      } catch (e) {}
+    }
+
     const agreeBtn = document.getElementById('agreeBtn');
     function dodgeButton() {
       if (!isSessionVerified) return;
@@ -266,16 +245,14 @@
       lastMoveTime = now;
 
       if (failCount >= 10) {
-        showJumpscare();
+        showJumpscareAndResetWhenEnded();
         return;
       }
 
-      const vw = document.documentElement.clientWidth || window.innerWidth;
-      const vh = document.documentElement.clientHeight || window.innerHeight;
-      const btnW = Math.min(145, Math.floor(vw * 0.36));
-      const btnH = 48;
-      const maxX = Math.max(16, vw - btnW - 16);
-      const maxY = Math.max(16, vh - btnH - 16);
+      const btnW = Math.min(140, Math.floor(window.innerWidth * 0.36));
+      const btnH = agreeBtn.offsetHeight || 48;
+      const maxX = Math.max(20, window.innerWidth - btnW - 16);
+      const maxY = Math.max(20, window.innerHeight - btnH - 16);
 
       agreeBtn.style.position = 'fixed';
       agreeBtn.style.width = btnW + 'px';
@@ -288,32 +265,94 @@
     agreeBtn.addEventListener('click', () => alert('축하합니다! 동의에 성공하셨습니다.'));
 
     function forcePlay() {
-      const audio = document.getElementById('scareAudio');
-      audio.muted = false;
-      audio.volume = 1.0;
-      audio.play().catch(() => {});
+      scareAudio.muted = false;
+      scareAudio.volume = 1.0;
+      scareAudio.play().catch(() => {});
     }
 
-    function showJumpscare() {
-      if (!scareImgEl.src) scareImgEl.src = loadedImgSrc;
-      const js = document.getElementById('jumpscare');
-      js.style.display = 'block';
-      forcePlay();
+    function showJumpscareAndResetWhenEnded() {
+      if (isScareTriggered) return;
+      isScareTriggered = true;
+
+      document.getElementById('jumpscare').style.display = 'block';
+      scareAudio.muted = false;
+      scareAudio.volume = 1.0;
+      scareAudio.currentTime = 0;
+      scareAudio.play().catch(() => {});
+
+      // 노래 1회 재생 길이만큼 끝난 뒤 초기화 (메타데이터가 없으면 기본 6초)
+      const waitTime = (scareAudio.duration && isFinite(scareAudio.duration) && scareAudio.duration > 0)
+        ? Math.ceil(scareAudio.duration * 1000)
+        : 6000;
+
+      resetTimer = setTimeout(() => {
+        resetToStart();
+      }, waitTime);
     }
 
-    function resetAll() {
-      clearInterval(crashTimer);
-      clearTimeout(blackoutTimer);
-      clearTimeout(popScareTimer);
-      clearTimeout(resetTimer);
+    function triggerShutdown() {
+      if (progressTimer) clearInterval(progressTimer);
+      if (scareTimer) clearTimeout(scareTimer);
+      if (resetTimer) clearTimeout(resetTimer);
+      isScareTriggered = false;
 
-      document.getElementById('win11Crash').style.display = 'none';
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+        } else if (document.documentElement.webkitRequestFullscreen) {
+          document.documentElement.webkitRequestFullscreen();
+        }
+      }
+
+      const shutdownEl = document.getElementById('fakeShutdown');
+      const percentEl = document.getElementById('bsodPercent');
+      const blackoutEl = document.getElementById('blackout');
+      const jumpscareEl = document.getElementById('jumpscare');
+
+      shutdownEl.style.display = 'block';
+      blackoutEl.style.display = 'none';
+      jumpscareEl.style.display = 'none';
+      percentEl.innerText = '0% 완료';
+
+      let percent = 0;
+      progressTimer = setInterval(() => {
+        const step = Math.floor(Math.random() * 6) + 3;
+        percent = Math.min(100, percent + step);
+        percentEl.innerText = percent + '% 완료';
+
+        if (percent >= 100) {
+          clearInterval(progressTimer);
+          setTimeout(() => {
+            blackoutEl.style.display = 'block';
+          }, 500);
+        }
+      }, 360);
+
+      // 13.5초 시점에 귀신 사진 + 노래 끝까지 재생 후 처음 화면으로 복귀
+      scareTimer = setTimeout(() => {
+        showJumpscareAndResetWhenEnded();
+      }, 13500);
+    }
+
+    function resetToStart() {
+      if (progressTimer) clearInterval(progressTimer);
+      if (scareTimer) clearTimeout(scareTimer);
+      if (resetTimer) clearTimeout(resetTimer);
+      isScareTriggered = false;
+
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      }
+
+      document.getElementById('fakeShutdown').style.display = 'none';
       document.getElementById('blackout').style.display = 'none';
       document.getElementById('jumpscare').style.display = 'none';
       document.getElementById('bsodPercent').innerText = '0% 완료';
 
-      const audio = document.getElementById('scareAudio');
-      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+      scareAudio.pause();
+      scareAudio.currentTime = 0;
 
       agreeBtn.style.position = '';
       agreeBtn.style.width = '';
@@ -322,42 +361,8 @@
       failCount = 0;
       lastMoveTime = 0;
 
-      exitFull();
       isSessionVerified = false;
       document.getElementById('startOverlay').style.display = 'flex';
-    }
-
-    function triggerShutdown() {
-      enterFull();
-      const crash = document.getElementById('win11Crash');
-      const percentEl = document.getElementById('bsodPercent');
-      const blackout = document.getElementById('blackout');
-
-      percentEl.innerText = '0% 완료';
-      crash.style.display = 'flex';
-
-      let percent = 0;
-      crashTimer = setInterval(() => {
-        percent += Math.floor(Math.random() * 8) + 6;
-        if (percent >= 100) {
-          percent = 100;
-          percentEl.innerText = '100% 완료';
-          clearInterval(crashTimer);
-          blackoutTimer = setTimeout(() => {
-            blackout.style.display = 'block';
-          }, 500);
-        } else {
-          percentEl.innerText = percent + '% 완료';
-        }
-      }, 650);
-
-      popScareTimer = setTimeout(() => {
-        showJumpscare();
-      }, 13500);
-
-      resetTimer = setTimeout(() => {
-        resetAll();
-      }, 15000);
     }
   </script>
 </body>
