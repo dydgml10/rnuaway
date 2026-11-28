@@ -5,18 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>통합 회원 서비스 이용약관 동의</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      padding: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      margin: 0; padding: 0; height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
       background-color: #eef2f6;
       background-image: 
         radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
@@ -25,212 +17,83 @@
         linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
       font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow: hidden;
-      user-select: none;
+      overflow: hidden; user-select: none;
     }
 
-    /* 초기 클릭 유도 보안 확인 화면 */
     #startOverlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(6px);
-      z-index: 5000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px);
+      z-index: 5000; display: flex; justify-content: center; align-items: center;
     }
 
     .start-box {
-      background: white;
-      padding: 40px 48px;
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      max-width: 380px;
-      width: 90%;
-      border: 1px solid #e2e8f0;
+      background: white; padding: 40px 48px; border-radius: 20px;
+      text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-width: 380px; width: 90%; border: 1px solid #e2e8f0;
     }
 
     .shield-icon {
-      width: 54px;
-      height: 54px;
-      background: #eff6ff;
-      color: #2563eb;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 26px;
-      margin: 0 auto 16px auto;
+      width: 54px; height: 54px; background: #eff6ff; color: #2563eb;
+      border-radius: 50%; display: flex; justify-content: center; align-items: center;
+      font-size: 26px; margin: 0 auto 16px auto;
     }
 
-    .start-box h2 {
-      margin: 0 0 10px 0;
-      color: #0f172a;
-      font-size: 20px;
-    }
-
-    .start-box p {
-      margin: 0 0 24px 0;
-      color: #64748b;
-      font-size: 14px;
-      line-height: 1.5;
-    }
+    .start-box h2 { margin: 0 0 10px 0; color: #0f172a; font-size: 20px; }
+    .start-box p { margin: 0 0 24px 0; color: #64748b; font-size: 14px; line-height: 1.5; }
 
     #verifyBtn {
-      display: block;
-      width: 100%;
-      padding: 13px 0;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-      transition: transform 0.15s;
+      display: block; width: 100%; padding: 14px 0;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white;
+      border: none; border-radius: 10px; font-weight: bold; font-size: 15px;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
-    #verifyBtn:hover {
-      transform: translateY(-1px);
-    }
-
-    /* 메인 약관 카드 디자인 */
     .container {
-      background: rgba(255, 255, 255, 0.96);
-      padding: 36px 40px;
-      border-radius: 20px;
-      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      max-width: 460px;
-      width: 92%;
-      z-index: 1;
+      background: rgba(255, 255, 255, 0.96); padding: 36px 40px; border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+      max-width: 460px; width: 92%; z-index: 1;
     }
 
     .badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: #2563eb;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 20px;
-      margin-bottom: 12px;
+      display: inline-block; background: #eff6ff; color: #2563eb;
+      font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
     }
 
-    h1 {
-      margin: 0 0 8px 0;
-      color: #0f172a;
-      font-size: 22px;
-      letter-spacing: -0.5px;
-    }
-
-    .subtitle {
-      color: #64748b;
-      font-size: 14px;
-      margin: 0 0 22px 0;
-      line-height: 1.5;
-    }
+    h1 { margin: 0 0 8px 0; color: #0f172a; font-size: 22px; }
+    .subtitle { color: #64748b; font-size: 14px; margin: 0 0 22px 0; line-height: 1.5; }
 
     .terms-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px 16px;
-      height: 130px;
-      overflow-y: auto;
-      text-align: left;
-      font-size: 12.5px;
-      color: #475569;
-      line-height: 1.6;
-      margin-bottom: 24px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 14px 16px; height: 130px; overflow-y: auto;
+      text-align: left; font-size: 12.5px; color: #475569; line-height: 1.6; margin-bottom: 24px;
     }
+    .terms-box strong { color: #1e293b; display: block; margin-top: 8px; }
+    .terms-box strong:first-child { margin-top: 0; }
 
-    .terms-box strong {
-      color: #1e293b;
-      display: block;
-      margin-top: 8px;
-    }
-
-    .terms-box strong:first-child {
-      margin-top: 0;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      height: 48px;
-    }
-
+    .btn-group { display: flex; gap: 12px; justify-content: center; height: 48px; }
     .btn-group button {
-      flex: 1;
-      padding: 12px 20px;
-      font-size: 15px;
-      font-weight: bold;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
+      flex: 1; padding: 12px 20px; font-size: 15px; font-weight: bold;
+      border: none; border-radius: 10px; cursor: pointer;
     }
 
     #agreeBtn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-      transition: left 0.15s ease-out, top 0.15s ease-out;
-      z-index: 10;
+      transition: left 0.15s ease-out, top 0.15s ease-out; z-index: 10;
     }
 
-    #disagreeBtn {
-      background-color: #f1f5f9;
-      color: #475569;
-      border: 1px solid #e2e8f0;
-    }
+    #disagreeBtn { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+    .footer-note { margin-top: 18px; font-size: 11.5px; color: #94a3b8; text-align: center; }
 
-    #disagreeBtn:hover {
-      background-color: #e2e8f0;
-    }
-
-    .footer-note {
-      margin-top: 18px;
-      font-size: 11.5px;
-      color: #94a3b8;
-      text-align: center;
-    }
-
-    /* 귀신 점프 스케어 오버레이 */
     #jumpscare {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background-color: black;
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background-color: black; z-index: 9999; justify-content: center; align-items: center; overflow: hidden;
     }
-
     #jumpscare img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      animation: zoomIn 0.2s cubic-bezier(0.1, 0.9, 0.2, 1) forwards, 
-                 violentShake 0.08s 0.2s infinite;
+      width: 100%; height: 100%; object-fit: contain;
+      animation: zoomIn 0.2s cubic-bezier(0.1, 0.9, 0.2, 1) forwards, violentShake 0.08s 0.2s infinite;
     }
-
-    @keyframes zoomIn {
-      0% { transform: scale(0.5); opacity: 0.3; }
-      100% { transform: scale(1.25); opacity: 1; }
-    }
-
+    @keyframes zoomIn { 0% { transform: scale(0.5); opacity: 0.3; } 100% { transform: scale(1.25); opacity: 1; } }
     @keyframes violentShake {
       0% { transform: scale(1.25) translate(10px, 8px) rotate(1.5deg); }
       25% { transform: scale(1.3) translate(-12px, -10px) rotate(-2deg); }
@@ -239,68 +102,30 @@
       100% { transform: scale(1.25) translate(-10px, -12px) rotate(2deg); }
     }
 
-    /* 거절 클릭 시 가짜 블루스크린(BSOD) 및 전원 꺼짐 화면 */
     #fakeShutdown {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background-color: #0078d7;
-      color: white;
-      z-index: 10000;
-      padding: 10% 12%;
-      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
-      cursor: none;
+      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background-color: #0078d7; color: white; z-index: 10000; padding: 10% 12%;
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; cursor: none;
     }
-
-    #fakeShutdown .sad-face {
-      font-size: 110px;
-      margin-bottom: 20px;
-      font-weight: 300;
-    }
-
-    #fakeShutdown .bsod-title {
-      font-size: 24px;
-      line-height: 1.5;
-      margin-bottom: 30px;
-      max-width: 750px;
-    }
-
-    #fakeShutdown .bsod-progress {
-      font-size: 22px;
-      margin-bottom: 35px;
-    }
-
-    #fakeShutdown .bsod-code {
-      font-size: 14px;
-      opacity: 0.85;
-      line-height: 1.6;
-    }
+    #fakeShutdown .sad-face { font-size: 110px; margin-bottom: 20px; font-weight: 300; }
+    #fakeShutdown .bsod-title { font-size: 24px; line-height: 1.5; margin-bottom: 30px; max-width: 750px; }
+    #fakeShutdown .bsod-progress { font-size: 22px; margin-bottom: 35px; }
+    #fakeShutdown .bsod-code { font-size: 14px; opacity: 0.85; line-height: 1.6; }
 
     #blackout {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background-color: #000000;
-      z-index: 10001;
-      cursor: none;
+      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background-color: #000000; z-index: 10001; cursor: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- 초기 클릭 유도로 오디오 잠금 해제 -->
   <div id="startOverlay">
     <div class="start-box">
       <div class="shield-icon">🛡️</div>
       <h2>보안 연결 및 약관 확인</h2>
       <p>안전한 서비스 이용을 위해 보안 세션을 확인합니다.<br>아래 버튼을 눌러 약관 내용을 확인해 주세요.</p>
-      <button id="verifyBtn" type="button">약관 내용 불러오기</button>
+      <button id="verifyBtn" type="button" onclick="startSession()">약관 내용 불러오기</button>
     </div>
   </div>
 
@@ -319,19 +144,17 @@
     </div>
 
     <div class="btn-group">
-      <button id="disagreeBtn" type="button">거절</button>
+      <button id="disagreeBtn" type="button" onclick="triggerShutdown()">거절</button>
       <button id="agreeBtn" type="button">동의합니다</button>
     </div>
 
     <div class="footer-note">본 인증 페이지는 SSL 보안 프로토콜로 보호되고 있습니다.</div>
   </div>
 
-  <!-- 귀신 점프 스케어 화면 -->
-  <div id="jumpscare">
+  <div id="jumpscare" onclick="forcePlay()">
     <img id="scareImg" src="scare.jpg" onerror="tryNextImgExt(this)" alt="귀신 이미지">
   </div>
 
-  <!-- 거절 누를 시 가짜 블루스크린 -->
   <div id="fakeShutdown">
     <div class="sad-face">:(</div>
     <div class="bsod-title">PC에 문제가 발생하여 시스템을 강제 종료합니다.<br>일부 오류 정보를 수집하고 있으며, 자동으로 전원이 꺼집니다.</div>
@@ -342,25 +165,35 @@
     </div>
   </div>
 
-  <!-- 완전 암전(전원 꺼짐 연출) -->
   <div id="blackout"></div>
-
-  <!-- 무한반복 노래 오디오 -->
   <audio id="scareAudio" src="rnuaway.mp3" onerror="tryNextAudioExt(this)" loop preload="auto"></audio>
 
   <script>
+    let isSessionVerified = false;
+    let failCount = 0;
+    let lastMoveTime = 0;
+
+    function startSession() {
+      document.getElementById('startOverlay').style.display = 'none';
+      isSessionVerified = true;
+      const audio = document.getElementById('scareAudio');
+      try {
+        audio.muted = true;
+        audio.play().then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.muted = false;
+        }).catch(() => { audio.muted = false; });
+      } catch (e) {}
+    }
+
     const imgExts = ['scare.png', 'scare.webp', 'scare.gif', 'scare.jpeg', 'scare.jpg.jpg'];
     let imgExtIndex = 0;
     function tryNextImgExt(img) {
-      if (imgExtIndex < imgExts.length) {
-        img.src = imgExts[imgExtIndex++];
-      }
+      if (imgExtIndex < imgExts.length) img.src = imgExts[imgExtIndex++];
     }
 
-    const audioExts = [
-      'rnuaway.mp3.mp3', 'rnuaway.MP3', 'rnuaway.wav', 'rnuaway.m4a', 'rnuaway.ogg',
-      'runaway.mp3', 'bgm.mp3', 'bgm.mp3.mp3'
-    ];
+    const audioExts = ['rnuaway.mp3.mp3', 'rnuaway.MP3', 'rnuaway.wav', 'rnuaway.m4a', 'bgm.mp3'];
     let audioExtIndex = 0;
     function tryNextAudioExt(audio) {
       if (audioExtIndex < audioExts.length) {
@@ -369,120 +202,55 @@
       }
     }
 
-    const startOverlay = document.getElementById('startOverlay');
-    const verifyBtn = document.getElementById('verifyBtn');
     const agreeBtn = document.getElementById('agreeBtn');
-    const disagreeBtn = document.getElementById('disagreeBtn');
-    const jumpscare = document.getElementById('jumpscare');
-    const scareAudio = document.getElementById('scareAudio');
-    const fakeShutdown = document.getElementById('fakeShutdown');
-    const bsodPercent = document.getElementById('bsodPercent');
-    const blackout = document.getElementById('blackout');
+    function dodgeButton() {
+      if (!isSessionVerified) return;
+      const now = Date.now();
+      failCount = (now - lastMoveTime < 1500) ? failCount + 1 : 1;
+      lastMoveTime = now;
 
-    let isSessionVerified = false;
+      if (failCount >= 10) {
+        document.getElementById('jumpscare').style.display = 'flex';
+        forcePlay();
+        return;
+      }
 
-    function unlockAudio() {
-      // 1. 창부터 즉시 닫기
-      startOverlay.style.display = 'none';
-      isSessionVerified = true;
+      const maxX = window.innerWidth - agreeBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - agreeBtn.offsetHeight - 20;
+      agreeBtn.style.position = 'fixed';
+      agreeBtn.style.width = '140px';
+      agreeBtn.style.left = Math.max(20, Math.floor(Math.random() * maxX)) + 'px';
+      agreeBtn.style.top = Math.max(20, Math.floor(Math.random() * maxY)) + 'px';
+    }
 
-      // 2. 오디오 잠금 해제는 백그라운드에서 안전하게 처리
-      try {
-        scareAudio.muted = true;
-        const playPromise = scareAudio.play();
-        if (playPromise !== undefined) {
-playPromise.then(() => {
-scareAudio.pause();
-scareAudio.currentTime = 0;
-scareAudio.muted = false;
-}).catch(() => {
-scareAudio.muted = false;
-});
-}
-} catch (e) {}
-}
-// 버튼 클릭과 터치 모두 확실하게 연결
-verifyBtn.addEventListener('click', unlockAudio);
-verifyBtn.addEventListener('touchstart', (e) => {
-e.preventDefault();
-unlockAudio();
-});
-let failCount = 0;
-let lastMoveTime = 0;
-function dodgeButton() {
-if (!isSessionVerified) return;
-const now = Date.now();
-if (now - lastMoveTime < 1500) {
-failCount++;
-} else {
-failCount = 1;
-}
-lastMoveTime = now;
-if (failCount >= 10) {
-triggerJumpscare();
-return;
-}
-const maxX = window.innerWidth - agreeBtn.offsetWidth - 20;
-const maxY = window.innerHeight - agreeBtn.offsetHeight - 20;
-const randomX = Math.max(20, Math.floor(Math.random() * maxX));
-const randomY = Math.max(20, Math.floor(Math.random() * maxY));
-agreeBtn.style.position = 'fixed';
-agreeBtn.style.width = '140px';
-agreeBtn.style.left = randomX + 'px';
-agreeBtn.style.top = randomY + 'px';
-}
-agreeBtn.addEventListener('mouseover', dodgeButton);
-agreeBtn.addEventListener('touchstart', (e) => {
-e.preventDefault();
-dodgeButton();
-});
-agreeBtn.addEventListener('click', () => {
-alert('축하합니다! 동의에 성공하셨습니다.');
-});
-disagreeBtn.addEventListener('click', () => {
-if (document.documentElement.requestFullscreen) {
-document.documentElement.requestFullscreen().catch(() => {});
-}
-fakeShutdown.style.display = 'block';
-playErrorBeep();
-let percent = 0;
-const interval = setInterval(() => {
-percent += Math.floor(Math.random() * 25) + 15;
-if (percent >= 100) {
-percent = 100;
-bsodPercent.innerText = percent + '% 완료';
-clearInterval(interval);
-setTimeout(() => {
-blackout.style.display = 'block';
-}, 600);
-} else {
-bsodPercent.innerText = percent + '% 완료';
-}
-}, 450);
-});
-function playErrorBeep() {
-try {
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-const osc = audioCtx.createOscillator();
-const gain = audioCtx.createGain();
-osc.type = 'square';
-osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start();
-osc.stop(audioCtx.currentTime + 0.35);
-} catch (e) {}
-}
-function triggerJumpscare() {
-jumpscare.style.display = 'flex';
-scareAudio.muted = false;
-scareAudio.volume = 1.0;
-scareAudio.currentTime = 0;
-scareAudio.play().catch(e => console.log(e));
-}
-jumpscare.addEventListener('click', () => {
-scareAudio.muted = false;
-scareAudio.volume = 1.0;
-scareAudio.play();
-});
+    agreeBtn.addEventListener('mouseover', dodgeButton);
+    agreeBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeButton(); });
+    agreeBtn.addEventListener('click', () => alert('축하합니다! 동의에 성공하셨습니다.'));
+
+    function forcePlay() {
+      const audio = document.getElementById('scareAudio');
+      audio.muted = false;
+      audio.volume = 1.0;
+      audio.play().catch(() => {});
+    }
+
+    function triggerShutdown() {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+      document.getElementById('fakeShutdown').style.display = 'block';
+      let percent = 0;
+      const interval = setInterval(() => {
+        percent += Math.floor(Math.random() * 25) + 15;
+        if (percent >= 100) {
+          document.getElementById('bsodPercent').innerText = '100% 완료';
+          clearInterval(interval);
+          setTimeout(() => { document.getElementById('blackout').style.display = 'block'; }, 600);
+        } else {
+          document.getElementById('bsodPercent').innerText = percent + '% 완료';
+        }
+      }, 450);
+    }
+  </script>
+</body>
+</html>
